@@ -1,0 +1,19 @@
+{
+  "name": "umbraco-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "watch": "vite build --watch --mode development",
+    "dev": "vite build --mode development",
+    "prod": "vite build"
+  },
+  "dependencies": {
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.8"
+  }
+}

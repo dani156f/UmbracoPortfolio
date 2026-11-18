@@ -1,0 +1,25 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    Layout = null;
+
+    string pageTitle = Model.Name;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@pageTitle</title>
+
+    <link rel="stylesheet" href="~/Assets/App.min.css" asp-append-version="true" />
+</head>
+<body>
+
+    @RenderBody()
+
+    <div id="app" data-page-id="@Model.Id"></div>
+
+    <script type="module" src="~/Assets/App.min.js" asp-append-version="true"></script>
+</body>
+</html>
