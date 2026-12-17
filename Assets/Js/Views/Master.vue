@@ -1,12 +1,18 @@
 <template>
 
-    <Navigation />
+    <div id="top" :inert="introActive">
 
-    <main>
-        <component :is="block.type" v-for="(block, index) in blocks" :key="index" :block="block" :index="index" :data-scroll-to="block.scrollTo || null"></component>
-    </main>
+        <Navigation />
 
-    <Footer />
+        <main>
+            <component :is="block.type" v-for="(block, index) in blocks" :key="index" :block="block" :index="index" :data-scroll-to="block.scrollTo || null"></component>
+        </main>
+
+        <Footer />
+
+    </div>
+
+    <Ghost :ready="blocks.length > 0" @intro-change="introActive = $event" />
 
 </template>
 
@@ -14,13 +20,15 @@
 
     import Navigation from '../Navigation/Navigation.vue'
     import Footer from '../Navigation/Footer.vue'
+    import Ghost from '../Ghost/Ghost.vue'
 
     export default {
 
         name: 'Master',
         components: {
             Navigation,
-            Footer
+            Footer,
+            Ghost
         },
         props: {
             pageId: {
@@ -30,7 +38,8 @@
         },
         data() {
             return {
-                blocks: []
+                blocks: [],
+                introActive: false
             }
         },
         methods: {

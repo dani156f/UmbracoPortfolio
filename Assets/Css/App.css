@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss" source(none);
 @import "./rte.css" layer(components);
+@import "./animations.css";
 
 /* Where Tailwind looks for class names */
 @source "../Js";
