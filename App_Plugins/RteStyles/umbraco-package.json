@@ -1,0 +1,23 @@
+{
+  "$schema": "../../umbraco-package-schema.json",
+  "name": "UmbracoPortfolio.RteStyles",
+  "extensions": [
+    {
+      "type": "tiptapToolbarExtension",
+      "kind": "styleMenu",
+      "alias": "UmbracoPortfolio.Tiptap.StyleMenu",
+      "name": "Portfolio style menu",
+      "meta": {
+        "alias": "portfolioStyleMenu",
+        "icon": "icon-palette",
+        "label": "Styles"
+      },
+      "items": [
+        { "label": "Heading 1", "data": { "tag": "h1" } },
+        { "label": "Blue text", "data": { "tag": "span", "class": "rte-blue" } },
+        { "label": "Orange underline", "data": { "tag": "span", "class": "rte-underline" } },
+        { "label": "Blue + orange underline", "data": { "tag": "span", "class": "rte-blue rte-underline" } }
+      ]
+    }
+  ]
+}

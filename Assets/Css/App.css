@@ -1,17 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss" source(none);
+@import "./rte.css" layer(components);
 
 /* Where Tailwind looks for class names */
 @source "../Js";
 @source "../../Views";
 
-/* Your design tokens. Each one becomes utility classes,
-   e.g. --color-brand -> bg-brand / text-brand, --font-display -> font-display */
-@theme {
-    --color-brand: #4f46e5;
-    --font-display: "Inter", sans-serif;
+:root {
+    --paper: #f3f0e8;
+    --ink: #1d1e1c;
+    --blue: #3157d5;
+    --line: rgba(29, 30, 28, 0.24);
+    --ink-dots: rgba(29, 30, 28, 0.075);
+    --mono: 'DM Mono', monospace;
 }
 
-/* Plain CSS goes below. Nesting works without Sass. */
-body {
-    @apply antialiased;
+@theme inline {
+    --color-paper: var(--paper);
+    --color-ink: var(--ink);
+    --color-portfolio-blue: var(--blue);
+    --color-line: var(--line);
+    --color-lime-paper: #c8ee44;
+    --font-mono: var(--mono);
+}
+
+@keyframes ghost-arrival {
+    0% {
+        transform: translate(100vw, -19vh) rotate(-19deg) scale(1.35);
+        animation-timing-function: cubic-bezier(0.19, 0.75, 0.25, 1);
+    }
+
+    37% {
+        transform: translate(calc(50vw - 8px - var(--ghost-width, 48px) / 2), calc(-5vh - var(--ghost-height, 55px) / 2 + 3.5px)) rotate(4deg) scale(1.85);
+        animation-timing-function: ease-in-out;
+    }
+
+    53% {
+        transform: translate(calc(50vw - 8px - var(--ghost-width, 48px) / 2), calc(-5vh - var(--ghost-height, 55px) / 2 + 0.5px)) rotate(-4deg) scale(1.85);
+        animation-timing-function: cubic-bezier(0.35, 0, 0.48, 1);
+    }
+
+    100% {
+        transform: translate(var(--ghost-exit-x, -100px), var(--ghost-exit-y, calc(-5vh - var(--ghost-height, 55px) / 2 + 0.5px))) rotate(0deg) scale(var(--ghost-exit-scale, 1));
+    }
+}
+
+@keyframes ghost-reveal {
+    0%, 63% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes ghost-bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@layer base {
+    html {
+        @apply scroll-pt-[110px] antialiased motion-safe:scroll-smooth min-[681px]:scroll-pt-20;
+    }
+
+    body {
+        @apply min-w-[320px] bg-paper text-ink;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    ::selection {
+        @apply bg-lime-paper text-ink;
+    }
+
+    a {
+        @apply outline-offset-4;
+    }
 }

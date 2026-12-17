@@ -1,8 +1,18 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@inject Umbraco.Cms.Web.Common.UmbracoHelper UmbracoHelper
 @{
     Layout = null;
 
     string pageTitle = Model.Name;
+    var settings = UmbracoPortfolio.Core.Models.WebsiteSettings.Find(UmbracoHelper.ContentAtRoot());
+
+    string faviconUrl = settings?.Favicon ?? "/ghost-favicon.svg";
+    string faviconType = System.IO.Path.GetExtension(faviconUrl).ToLowerInvariant() switch
+    {
+        ".svg" => "image/svg+xml",
+        ".png" => "image/png",
+        _ => "image/x-icon"
+    };
 }
 
 <!DOCTYPE html>
@@ -11,6 +21,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@pageTitle</title>
+    <link rel="icon" type="@faviconType" href="@faviconUrl" />
 
     <link rel="stylesheet" href="~/Assets/App.min.css" asp-append-version="true" />
 </head>

@@ -490,3 +490,6 @@ umbraco-package-schema.json
 
 # Built by `npm run watch` / `npm run prod`
 /wwwroot/Assets/
+
+# Copied from Assets/Css/rte.css by the Vite build
+/wwwroot/css/rte.css
