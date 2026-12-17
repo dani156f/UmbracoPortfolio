@@ -1,6 +1,5 @@
 <template>
-
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 42 48" class="pointer-events-none size-full overflow-visible">
+    <svg aria-hidden="true" focusable="false" viewBox="0 -10 42 58" class="pointer-events-none absolute bottom-0 left-0 h-[120.83%] w-full overflow-visible">
         <!-- Shadow -->
         <ellipse cx="21" cy="44" :rx="surprised || lifted ? 8 : 11" ry="2" fill="#1d1e1c" :opacity="lifted ? 0.14 : 0.2" />
 
