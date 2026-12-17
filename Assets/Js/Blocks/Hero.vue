@@ -1,6 +1,6 @@
 <template>
 
-    <section class="relative grid border-b border-line min-[951px]:min-h-[655px] min-[951px]:grid-cols-[minmax(0,1fr)_310px]">
+    <section class="page-frame relative grid border-b border-line min-[951px]:min-h-[655px] min-[951px]:grid-cols-[minmax(0,1fr)_310px]">
         <div class="flex flex-col justify-center px-[22px] pt-[65px] pb-[55px] min-[681px]:px-[clamp(32px,6vw,90px)] min-[681px]:py-[72px]">
             <p>{{block.introText}}</p>
             <div class="flex items-center gap-3 sm:gap-4">

@@ -1,16 +1,27 @@
 <template>
 
+    <Navigation />
+
     <main>
-        <component :is="block.type" v-for="(block, index) in blocks" :key="index" :block="block" :index="index"></component>
+        <component :is="block.type" v-for="(block, index) in blocks" :key="index" :block="block" :index="index" :data-scroll-to="block.scrollTo || null"></component>
     </main>
+
+    <Footer />
 
 </template>
 
 <script>
 
+    import Navigation from '../Navigation/Navigation.vue'
+    import Footer from '../Navigation/Footer.vue'
+
     export default {
 
         name: 'Master',
+        components: {
+            Navigation,
+            Footer
+        },
         props: {
             pageId: {
                 type: Number,

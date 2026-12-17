@@ -6,6 +6,10 @@ namespace UmbracoPortfolio.Core.Models
     public class WebsiteSettings
     {
         public string? Favicon { get; set; }
+        public List<string> NavBtns { get; set; } = new List<string>();
+        public string? FooterEmail { get; set; }
+        public string? FooterGithub { get; set; }
+        public string? FooterLinkedIn { get; set; }
 
         public const string Alias = "websiteSettings";
 
@@ -26,7 +30,14 @@ namespace UmbracoPortfolio.Core.Models
         {
             return new WebsiteSettings
             {
-                Favicon = GetMediaUrl(settings, "favicon")
+                Favicon = GetMediaUrl(settings, "favicon"),
+                NavBtns = settings.Value<IEnumerable<string>>("navBtns")?
+                    .Where(name => !string.IsNullOrWhiteSpace(name))
+                    .Select(name => name.Trim())
+                    .ToList() ?? new List<string>(),
+                FooterEmail = settings.Value<string>("footerEmail"),
+                FooterGithub = settings.Value<string>("footerGithub"),
+                FooterLinkedIn = settings.Value<string>("footerLinkedIn")
             };
         }
 

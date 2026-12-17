@@ -18,6 +18,7 @@ namespace UmbracoPortfolio.Core.Models
             }
 
             Block block = (Block)Activator.CreateInstance(type)!;
+            block.ScrollTo = item.Content.Value<string>("scrollTo");
             block.BuildBlock(item);
 
             return block;

@@ -24,6 +24,14 @@
     --font-mono: var(--mono);
 }
 
+@utility page-frame {
+    @apply mx-auto max-w-[1380px] min-[951px]:border-x min-[951px]:border-line;
+}
+
+@utility section-spacing {
+    @apply border-b border-line px-5 py-[65px] min-[681px]:px-[clamp(24px,6vw,82px)] min-[681px]:py-[90px];
+}
+
 @keyframes ghost-arrival {
     0% {
         transform: translate(100vw, -19vh) rotate(-19deg) scale(1.35);
@@ -81,5 +89,9 @@
 
     a {
         @apply outline-offset-4;
+    }
+
+    h2 {
+        @apply text-[clamp(2.3rem,5vw,4.5rem)] font-medium tracking-[-0.055em];
     }
 }
